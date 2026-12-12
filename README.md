@@ -2,8 +2,9 @@
 
 **Documentation quality and AI-readiness audits for Confluence and Jira, exposed to AI agents through the Atlassian MCP server (`rovo:mcp`).**
 
-Built for **Atlassian Codegeist 2026 — "Build with context. Ship with confidence."**
-Category: *Apps for Business Teams* · Bonus: *Best app with Atlassian MCP*
+Ships as **7 MCP tools plus a ready-to-install Rovo agent** built for **Atlassian Codegeist 2026 — "Build with context. Ship with confidence."**
+Category: *Apps for Business Teams* · Bonus prizes: *Best app with Atlassian MCP* (`rovo:mcp`) and
+*Best Agents* (`rovo:agent` packaging the same actions as a published agent).
 
 - Install link: see [`docs/install-link.md`](docs/install-link.md)
 - Live demo site (seeded demo data): <https://one-atlas-gqpa.atlassian.net>
@@ -42,7 +43,8 @@ eligible for **Runs on Atlassian** and costs nothing to operate (no model calls,
 
 ## How it is built
 
-- **Atlassian Forge**, Node 24 runtime, one `rovo:mcp` module with 7 actions → 7 MCP tools.
+- **Atlassian Forge**, Node 24 runtime: one `rovo:mcp` module with 7 actions → 7 MCP tools, plus a
+  `rovo:agent` module ("ContextQA Auditor") so the app arrives with a usable agent, not just tools.
 - Calls Confluence REST v2 / Jira REST v3 **as the invoking user** (`api.asUser()`), so an agent
   can never read a page the person could not open themselves.
 - Pure JS analysis engine (`src/lib/`) with no dependencies: storage-format parser → six-dimension
@@ -92,7 +94,8 @@ Detailed judge instructions, expected results and troubleshooting: [`docs/TESTIN
 
 - `forge lint`: **0 issues**; manifest valid against the Forge manifest schema.
 - `npm test`: **44/44 passing** (page audit, blind rubric, llms.txt, ADF issue audit, mock-API E2E).
-- Deployed to production and installed on Confluence + Jira on a Forge demo site.
+- Deployed to production (v2.1.0, with the `rovo:agent` module) and installed on Confluence + Jira
+  on a Forge demo site.
 - Live via Rovo (not mocked):
   - Confluence page `4423912` → **Grade C (60/100)**, weakest dimension *Answerability 4/25*,
     evidence quoted from the page, three fixes returned.
