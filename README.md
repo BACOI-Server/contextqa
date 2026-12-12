@@ -7,6 +7,7 @@ Category: *Apps for Business Teams* · Bonus prizes: *Best app with Atlassian MC
 *Best Agents* (`rovo:agent` packaging the same actions as a published agent).
 
 - Install link: see [`docs/install-link.md`](docs/install-link.md)
+- 한국어 요약: [`docs/한국어-요약.md`](docs/한국어-요약.md)
 - Live demo site (seeded demo data): <https://one-atlas-gqpa.atlassian.net>
 - App id: `66acda13-438e-42bf-98d0-e7e4bd4dab2d`
 

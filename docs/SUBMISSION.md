@@ -149,4 +149,4 @@ ContextQA*, add the tools, publish, and ask:
 
 ## Repository
 
-*(public repo URL with this code, MIT licensed)*
+<https://github.com/BACOI-Server/contextqa> — MIT licensed, full source, judge docs in `docs/`.
