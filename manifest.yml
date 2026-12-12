@@ -1,0 +1,193 @@
+modules:
+  rovo:mcp:
+    - key: contextqa-mcp
+      name: ContextQA MCP
+      tools:
+        - audit-confluence-page
+        - scan-stale-pages
+        - blind-page-compare
+        - score-blind-sheet
+        - export-space-llms-txt
+        - audit-jira-issue
+        - find-confluence-page
+
+  action:
+    - key: audit-confluence-page
+      name: Audit a Confluence page
+      function: auditPage
+      actionVerb: GET
+      description: >
+        Audit one Confluence page for quality and AI-readiness (0-100) with
+        evidence quotes and exact fixes. Use before sharing a page, or when an
+        AI answer from Confluence was wrong or stale.
+      inputs:
+        pageId:
+          title: Confluence page ID
+          type: string
+          required: true
+          description: Numeric Confluence page ID (for example 123456789). Use
+            find-confluence-page first if you only have a title.
+    - key: scan-stale-pages
+      name: Scan a space for stale pages
+      function: scanPages
+      actionVerb: GET
+      description: >
+        List pages in a Confluence space not updated in N days, audited
+        worst-first with scores. Use to find stale documentation before a
+        release or after an incident.
+      inputs:
+        spaceKey:
+          title: Space key
+          type: string
+          required: true
+          description: Confluence space key, for example ENG or PROD.
+        staleDays:
+          title: Older than (days)
+          type: number
+          required: false
+          description: Only pages not updated for at least this many days. Default 180.
+        limit:
+          title: Max pages
+          type: number
+          required: false
+          description: How many pages to audit, 1-25. Default 10 (each page costs one API
+            call).
+    - key: blind-page-compare
+      name: Blind compare Confluence pages
+      function: blindCompare
+      actionVerb: GET
+      description: >
+        Anonymise 2-4 Confluence pages into Candidate A-D and apply a
+        7-dimension blind rubric with duplicate detection. Use to compare docs
+        without author bias.
+      inputs:
+        pageIds:
+          title: Page IDs
+          type: string
+          required: true
+          description: Two to four numeric page IDs separated by commas, for example
+            "123456,234567".
+        focus:
+          title: What matters
+          type: string
+          required: false
+          description: The question the comparison should answer, for example "which
+            runbook is safer during an incident".
+        includeMapping:
+          title: Include label to page mapping
+          type: boolean
+          required: false
+          description: Include the label-to-page mapping in the output. Default true; set
+            false if you want a strictly blind packet.
+    - key: score-blind-sheet
+      name: Score a blind rubric sheet
+      function: scoreBlind
+      actionVerb: GET
+      description: >
+        Turn filled rubric scores for Candidates A-D into weighted totals, a
+        ranking, and an explicit tie. Use after blind-page-compare.
+      inputs:
+        scores:
+          title: Scores JSON
+          type: string
+          required: true
+          description: 'JSON object of label to dimension scores, for example {"Candidate
+            A":{"clarity":4,"specificity":5}}.'
+    - key: export-space-llms-txt
+      name: Export a space as llms.txt
+      function: exportLlms
+      actionVerb: GET
+      description: >
+        Generate an llms.txt index for a Confluence space (titles, URLs,
+        summaries, quality order) so AI agents can consume the knowledge base.
+      inputs:
+        spaceKey:
+          title: Space key
+          type: string
+          required: true
+          description: Confluence space key, for example ENG.
+        maxPages:
+          title: Max pages
+          type: number
+          required: false
+          description: How many pages to include, 1-50. Default 20 (each page costs one
+            API call).
+        includeScores:
+          title: Include quality scores
+          type: boolean
+          required: false
+          description: Add grade per page and a "needs review" section. Default true.
+        includeFullText:
+          title: Include llms-full.txt
+          type: boolean
+          required: false
+          description: Also return full text of the top 10 pages. Default false.
+    - key: audit-jira-issue
+      name: Audit a Jira issue's context
+      function: auditIssue
+      actionVerb: GET
+      description: >
+        Score a Jira issue 0-100 for context completeness (problem, repro,
+        acceptance criteria, links, owner, freshness) with the missing pieces
+        named.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: Jira issue key, for example PROJ-123.
+    - key: find-confluence-page
+      name: Find a Confluence page by title
+      function: findPage
+      actionVerb: GET
+      description: >
+        Find a Confluence page id and URL from a space key and title fragment.
+        Use first when the user names a page, then audit-confluence-page.
+      inputs:
+        spaceKey:
+          title: Space key
+          type: string
+          required: true
+          description: Confluence space key, for example ENG.
+        title:
+          title: Title text
+          type: string
+          required: true
+          description: Part of the page title to search for.
+
+  function:
+    - key: auditPage
+      handler: index.auditPage
+    - key: scanPages
+      handler: index.scanPages
+    - key: blindCompare
+      handler: index.blindCompare
+    - key: scoreBlind
+      handler: index.scoreBlind
+    - key: exportLlms
+      handler: index.exportLlms
+    - key: auditIssue
+      handler: index.auditIssue
+    - key: findPage
+      handler: index.findPage
+
+permissions:
+  scopes:
+    - read:page:confluence
+    - read:space:confluence
+    - search:confluence
+    - read:jira-work
+
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  rovo:
+    tag: cqa
+    description: Documentation quality, blind review and llms.txt for Confluence
+    keywords:
+      - doc quality
+      - llms.txt
+      - blind review
+  id: ari:cloud:ecosystem::app/66acda13-438e-42bf-98d0-e7e4bd4dab2d

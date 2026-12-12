@@ -1,0 +1,41 @@
+{
+  "key": "PAY-412",
+  "fields": {
+    "summary": "Checkout p95 exceeds 800 ms budget during flash sales",
+    "issuetype": { "name": "Bug" },
+    "status": { "name": "In Progress" },
+    "assignee": { "displayName": "Minh Park" },
+    "priority": { "name": "High" },
+    "duedate": "2026-12-20",
+    "labels": ["checkout", "latency"],
+    "updated": "2026-12-08T02:11:00.000+0000",
+    "issuelinks": [
+      { "type": { "name": "Relates" }, "outwardIssue": { "key": "PAY-398" } },
+      { "type": { "name": "Relates" }, "outwardIssue": { "key": "PAY-401" } }
+    ],
+    "parent": { "key": "PAY-400" },
+    "comment": { "total": 3, "comments": [] },
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        { "type": "paragraph", "content": [ { "type": "text", "text": "During flash sales (3x normal traffic) checkout p95 reaches 1.4 s against the 800 ms budget. About 6% of sessions time out at the payment step and users retry, which doubles provider authorisation calls." } ] },
+        { "type": "paragraph", "content": [ { "type": "text", "text": "Expected: p95 stays under 800 ms at 3x peak. Actual: p95 1.4 s, 6% timeouts during the 20-minute sale window." } ] },
+        { "type": "heading", "level": 3, "content": [ { "type": "text", "text": "Steps to reproduce" } ] },
+        { "type": "orderedList", "content": [
+          { "type": "listItem", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "Enable the flash-sale load profile (3x) in the staging load test." } ] } ] },
+          { "type": "listItem", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "Add 40 SKUs with the flash-sale label." } ] } ] },
+          { "type": "listItem", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "Run checkout flow for 20 minutes and read p95 on the latency dashboard." } ] } ] }
+        ] },
+        { "type": "paragraph", "content": [ { "type": "text", "text": "Environment: production tenant, release 2026.12.1, Chrome 131, reproduced on 3 of 3 runs." } ] },
+        { "type": "heading", "level": 3, "content": [ { "type": "text", "text": "Acceptance criteria" } ] },
+        { "type": "bulletList", "content": [
+          { "type": "listItem", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "p95 under 800 ms at 3x peak for a 20-minute window." } ] } ] },
+          { "type": "listItem", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "Timeout rate below 0.5%." } ] } ] },
+          { "type": "listItem", "content": [ { "type": "paragraph", "content": [ { "type": "text", "text": "Flash-sale SKUs still price correctly at authorisation time." } ] } ] }
+        ] },
+        { "type": "paragraph", "content": [ { "type": "text", "text": "Context: see " }, { "type": "text", "text": "Checkout latency budget", "marks": [{ "type": "link", "attrs": { "href": "https://example.atlassian.net/wiki/spaces/ENG/pages/123456/Checkout+latency+budget" } }] }, { "type": "text", "text": " for the budget definition." } ] }
+      ]
+    }
+  }
+}

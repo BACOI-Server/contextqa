@@ -1,0 +1,20 @@
+{
+  "name": "contextqa",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ContextQA - Confluence/Jira documentation quality and AI-readiness audit, exposed to agents through the Atlassian rovo:mcp module.",
+  "main": "src/index.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "simulate": "node tools/simulate.js",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^4.0.0"
+  }
+}

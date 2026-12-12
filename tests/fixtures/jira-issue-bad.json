@@ -1,0 +1,17 @@
+{
+  "key": "PAY-455",
+  "fields": {
+    "summary": "bug",
+    "issuetype": { "name": "Bug" },
+    "status": { "name": "In Progress" },
+    "updated": "2026-08-01T02:11:00.000+0000",
+    "comment": { "total": 0, "comments": [] },
+    "description": {
+      "type": "doc",
+      "version": 1,
+      "content": [
+        { "type": "paragraph", "content": [ { "type": "text", "text": "checkout is broken again, TBD" } ] }
+      ]
+    }
+  }
+}

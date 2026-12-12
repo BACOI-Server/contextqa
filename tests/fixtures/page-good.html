@@ -1,0 +1,29 @@
+<h1>Checkout latency budget</h1>
+<ac:structured-macro ac:name="info"><ac:rich-text-body><p><strong>Decision (2026-11-18):</strong> checkout p95 must stay under 800 ms at 3x peak. We keep the current queue and add a cache in front of pricing rather than re-architecting the flow.</p></ac:rich-text-body></ac:structured-macro>
+<h2>Summary</h2>
+<p>Checkout p95 latency is 640 ms today against an 800 ms budget at three times peak traffic. The pricing service accounts for 410 ms of that. We approved a read-through cache for pricing, owned by the Payments team, shipping in Q1.</p>
+<p>Owner: <ac:link><ri:user ri:account-id="557058:1111"/></ac:link> · Last reviewed: 2026-11-18 · Next review: 2027-02-18</p>
+<h2>How do we measure the budget?</h2>
+<p>The budget is measured from <em>first byte of the checkout request</em> to <em>payment authorisation response</em>, excluding client rendering. We read the number from the <a href="https://grafana.internal.example.com/d/checkout-latency">checkout latency dashboard</a> over a rolling 30 days, p95.</p>
+<table><tbody>
+<tr><th>Segment</th><th>p95 today</th><th>Budget</th></tr>
+<tr><td>Pricing</td><td>410 ms</td><td>250 ms with cache</td></tr>
+<tr><td>Tax</td><td>95 ms</td><td>120 ms</td></tr>
+<tr><td>Payment authorisation</td><td>120 ms</td><td>150 ms</td></tr>
+</tbody></table>
+<h2>What changed and why</h2>
+<p>In October the pricing service added two synchronous calls to the promotions engine, which pushed p95 from 520 ms to 640 ms. The <a href="https://example.atlassian.net/wiki/spaces/ENG/pages/998877/Checkout+incident+2026-10-02">October incident review</a> traced 78% of slow requests to that path.</p>
+<ul>
+<li>The promotions engine stays synchronous for price accuracy, so it is cached for 60 seconds per SKU.</li>
+<li>Cache misses fall back to the current path; there is no new failure mode.</li>
+<li>Alert fires when p95 exceeds 700 ms for 10 minutes.</li>
+</ul>
+<h2>FAQ</h2>
+<p><strong>Does the cache change prices?</strong> No. A cached price is at most 60 seconds old and checkout re-validates the final amount with the promotions engine before authorisation.</p>
+<p><strong>What about flash sales?</strong> Flash-sale SKUs are excluded by label and always take the live path.</p>
+<h2>References</h2>
+<ul>
+<li><a href="https://grafana.internal.example.com/d/checkout-latency">Checkout latency dashboard (Grafana)</a></li>
+<li><a href="https://example.atlassian.net/wiki/spaces/ENG/pages/998877/Checkout+incident+2026-10-02">Incident review: checkout slowdown, 2026-10-02</a></li>
+<li><a href="https://example.atlassian.net/wiki/spaces/ARCH/pages/112233/Pricing+service+architecture">Pricing service architecture</a></li>
+</ul>

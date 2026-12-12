@@ -1,0 +1,12 @@
+<h1>Runbook: rotating the payment provider key (v2 copy)</h1>
+<h2>Summary</h2>
+<p>Rotate the provider key every 90 days by creating a new key in the provider console, promoting it in <code>payment-config</code>, and revoking the old one after 24 hours. The whole procedure takes about 25 minutes and needs no downtime.</p>
+<h2>Steps</h2>
+<ol>
+<li>Create a key in the provider console under Settings → API keys, scoped to payments:write.</li>
+<li>Add it to the <code>payment-config</code> secret store as <code>PROVIDER_KEY_NEXT</code>.</li>
+<li>Deploy the config change; both keys are accepted during the overlap window.</li>
+<li>After 24 hours, revoke the previous key.</li>
+</ol>
+<h2>If the deploy fails</h2>
+<p>The old key keeps working until it is revoked, so a failed deploy is safe. Roll back the config commit and try again during business hours. Page the on-call engineer if <code>PROVIDER_KEY_NEXT</code> cannot be read.</p>
