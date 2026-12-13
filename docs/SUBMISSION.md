@@ -146,8 +146,10 @@ ContextQA*, add the tools, publish, and ask:
 ## Demo video
 
 <https://youtu.be/Z-OHvEg69gk> — *ContextQA — documentation your agents can trust (Codegeist 2026)*,
-3:44, public on YouTube. English captions are published on the video (matching the burned-in captions).
-Chapter timestamps are in the video description; the script is in `docs/VIDEO-SCRIPT.md`.
+3:44, public on YouTube. Captions are published in **English, Korean, Japanese, Spanish, Simplified
+Chinese, French and German** (the same 65 cues, matching the burned-in English captions), each with a
+localized title and description. Chapter timestamps are in the video description; the script is in
+`docs/VIDEO-SCRIPT.md`.
 
 ## Repository
 
